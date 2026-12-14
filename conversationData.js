@@ -1,6 +1,6 @@
+
 const conversationData = [
 
- 
 /* =========================
      What
      ========================= */
@@ -166,7 +166,6 @@ const conversationData = [
   example: "I enjoy dancing."
 },
 
-
 /* =========================
      Where
      ========================= */
@@ -324,7 +323,6 @@ const conversationData = [
   example: "I take a bath at home."
 },
 
-
 /* =========================
      When
      ========================= */
@@ -473,7 +471,6 @@ const conversationData = [
   answerType: "time",
   example: "School starts at eight."
 },
-
 
 /* =========================
      Yes / No
@@ -830,10 +827,7 @@ const conversationData = [
   pattern: "",
   answerType: "thing",
   example: "I can ride a bike."
-}
-
-
-
+},
 
 /* =========================
      How
@@ -896,25 +890,28 @@ const conversationData = [
   example: ""
 },
 {
-  unit: "How long do you practice breakdancing a day?",
+  unit: "How",
+  question: "How long do you practice breakdancing a day?",
   questionJa: "１日にどれくらいブレイクダンスの練習をしていますか？",
   pattern: "",
   answerType: "duration",
   example: ""
 },
 {
-  unit: "How often do you practice breakdancing?",
+  unit: "How",
+  question: "How often do you practice breakdancing?",
   questionJa: "どれくらいの頻度でブレイクダンスの練習をしていますか？",
   pattern: "",
   answerType: "frequency",
   example: ""
 },
 {
-  unit: "How do you get to breakdancing practice?",
+  unit: "How",
+  question: "How do you get to breakdancing practice?",
   questionJa: "どうやってブレイクダンスの練習に行っていますか？",
   pattern: "",
   answerType: "transportation",
   example: ""
-},
+}
 
 ];
