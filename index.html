@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -406,7 +405,7 @@ button:disabled{
     <div class="questionCard">
 
       <div class="questionLabel">
-        英語で答えてみよう！
+        単語や短い英語で答えてみよう！
       </div>
 
       <div
@@ -1085,37 +1084,42 @@ function getAnswerAfterPattern(text){
     currentItem.patterns ||
     [currentItem.pattern];
 
+  /*
+    patternが空欄なら、答え全体を使う。
+    単語だけ・短い表現だけの回答に対応。
+  */
+  const activePatterns =
+    patterns.filter(function(pattern){
+      return normalize(pattern || "").length > 0;
+    });
+
+  if(activePatterns.length === 0){
+    return normalized;
+  }
 
   for(
     let i = 0;
-    i < patterns.length;
+    i < activePatterns.length;
     i++
   ){
 
     const pattern =
-      normalize(patterns[i]);
+      normalize(activePatterns[i]);
 
-
-    if(
-      normalized.startsWith(pattern)
-    ){
+    if(normalized.startsWith(pattern)){
 
       const rest =
         normalized
           .slice(pattern.length)
           .trim();
 
-
       if(rest.length > 0){
-
         return rest;
-
       }
 
     }
 
   }
-
 
   return "";
 
@@ -1127,6 +1131,20 @@ function getAnswerAfterPattern(text){
 ========================= */
 
 function hasPattern(text){
+
+  const patterns =
+    currentItem.patterns ||
+    [currentItem.pattern];
+
+  const activePatterns =
+    patterns.filter(function(pattern){
+      return normalize(pattern || "").length > 0;
+    });
+
+  /* patternが空欄のデータは、回答があればOK */
+  if(activePatterns.length === 0){
+    return normalize(text).length > 0;
+  }
 
   return (
     getAnswerAfterPattern(text).length > 0
@@ -1187,6 +1205,28 @@ function hasTimeExpression(text){
   }
 
 
+  /* 前置詞なしの単語回答も認める */
+  const bareTimeWords = [
+    "morning", "afternoon", "evening", "night",
+    "monday", "tuesday", "wednesday", "thursday",
+    "friday", "saturday", "sunday",
+    "today", "tomorrow", "tonight", "yesterday",
+    "once", "twice", "daily", "weekly",
+    "hour", "hours", "minute", "minutes",
+    "day", "days", "week", "weeks",
+    "month", "months", "year", "years",
+    "one", "two", "three", "four", "five",
+    "six", "seven", "eight", "nine", "ten",
+    "eleven", "twelve"
+  ];
+
+  for(let i = 0; i < bareTimeWords.length; i++){
+    const wordPattern = new RegExp("\\b" + bareTimeWords[i] + "\\b");
+    if(wordPattern.test(t)){
+      return true;
+    }
+  }
+
   const expressions = [
 
     "noon",
@@ -1215,6 +1255,15 @@ function hasTimeExpression(text){
     "before school",
     "after dinner",
     "before dinner",
+    "one hour",
+    "two hours",
+    "three hours",
+    "half an hour",
+    "thirty minutes",
+    "every week",
+    "once a week",
+    "twice a week",
+    "every month",
 
     "today",
     "tomorrow",
@@ -1354,7 +1403,9 @@ function hasPlaceExpression(text){
     "room",
     "house",
     "fukuoka",
-    "japan"
+    "japan",
+    "tokyo",
+    "osaka"
 
   ];
 
@@ -1405,48 +1456,31 @@ function checkAnswerType(answer){
   const type =
     currentItem.answerType;
 
+  const value =
+    normalize(answer);
+
+  if(!value){
+    return false;
+  }
+
+  /* Yes / Noは一語で回答できる */
+  if(currentItem.unit === "Yes / No"){
+    return /^(yes|no|yeah|nope)$/.test(value);
+  }
 
   if(type === "time"){
-
-    return hasTimeExpression(
-      answer
-    );
-
+    return hasTimeExpression(value);
   }
-
 
   if(type === "place"){
-
-    return hasPlaceExpression(
-      answer
-    );
-
+    return hasPlaceExpression(value);
   }
 
-
-  if(type === "thing"){
-
-    if(!answer){
-      return false;
-    }
-
-
-    if(hasTimeExpression(answer)){
-      return false;
-    }
-
-
-    if(hasPlaceExpression(answer)){
-      return false;
-    }
-
-
-    return true;
-
-  }
-
-
-  return answer.length > 0;
+  /*
+    WhatやHowなどは、まず単語・短い表現での回答を認める。
+    patternによる文頭の指定はしない。
+  */
+  return true;
 
 }
 
