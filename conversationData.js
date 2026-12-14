@@ -835,4 +835,89 @@ const conversationData = [
     example: "I can ride a bike."
   }
 
+
+
+
+/* =========================
+     How
+     ========================= */
+
+{
+  unit: "How",
+  question: "How do you get to school?",
+  questionJa: "どうやって学校へ行きますか？",
+  pattern: "",
+  answerType: "transportation",
+  example: ""
+},
+{
+  unit: "How",
+  question: "How are you?",
+  questionJa: "お元気ですか？",
+  pattern: "",
+  answerType: "condition",
+  example: ""
+},
+{
+  unit: "How",
+  question: "How is the weather?",
+  questionJa: "天気はどうですか？",
+  pattern: "",
+  answerType: "weather",
+  example: ""
+},
+{
+  unit: "How",
+  question: "How is school?",
+  questionJa: "学校はどう？",
+  pattern: "",
+  answerType: "condition",
+  example: ""
+},
+{
+  unit: "How",
+  question: "How is breakdancing?",
+  questionJa: "ダンスはどう？",
+  pattern: "",
+  answerType: "condition",
+  example: ""
+},
+{
+  unit: "How",
+  question: "How old are you?",
+  questionJa: "何歳ですか？",
+  pattern: "",
+  answerType: "age",
+  example: ""
+},
+{
+  unit: "How",
+  question: "How much are your shoes?",
+  questionJa: "あなたの靴はいくらですか？",
+  pattern: "",
+  answerType: "price",
+  example: ""
+},
+{
+  unit: "How long do you practice breakdancing a day?",
+  questionJa: "１日にどれくらいブレイクダンスの練習をしていますか？",
+  pattern: "",
+  answerType: "duration",
+  example: ""
+},
+{
+  unit: "How often do you practice breakdancing?",
+  questionJa: "どれくらいの頻度でブレイクダンスの練習をしていますか？",
+  pattern: "",
+  answerType: "frequency",
+  example: ""
+},
+{
+  unit: "How do you get to breakdancing practice?",
+  questionJa: "どうやってブレイクダンスの練習に行っていますか？",
+  pattern: "",
+  answerType: "transportation",
+  example: ""
+},
+
 ];
